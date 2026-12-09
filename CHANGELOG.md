@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.2.0] – 2026-12-09
+
+### Fixed
+
+- The mega menu panel is laid out again on WordPress 7.2. Ollie Menu Designer (0.3.4 and earlier) sets the panel's width and position from a second `watch` directive with a suffix, `data-wp-watch--layout`, and WordPress 7.2 no longer runs a `watch` directive with a suffix: the panel stayed as narrow as its menu item, and a full-width menu opened as a narrow column that could run off the edge of the screen. The plugin now rewrites that attribute in the block's rendered HTML to the unique-ID form `data-wp-watch---layout`, which WordPress 6.9 and later run. This is a temporary workaround for Ollie Menu Designer's markup; it stops matching by itself once Ollie adopts the unique-ID form.
+
 ## [0.1.1] – 2026-07-17
 
 ### Fixed
@@ -23,6 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Self-updating from the project's GitHub releases: the plugin appears under *Dashboard → Updates* like any other, checking the repository named by its own `Plugin URI` header at most once every six hours. A release is only offered when it carries a ZIP asset served from GitHub's own download hosts, so a tampered header cannot redirect the update installer at an attacker's package.
 - `build-release-zip.sh`, which builds a release zip containing only runtime files, and can create or update the GitHub release and upload the asset. The asset name carries no version segment, keeping the `latest/download` URL stable.
 
-[Unreleased]: https://github.com/Kntnt/kntnt-modal-mega-menu-ollie/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Kntnt/kntnt-modal-mega-menu-ollie/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Kntnt/kntnt-modal-mega-menu-ollie/releases/tag/v0.2.0
 [0.1.1]: https://github.com/Kntnt/kntnt-modal-mega-menu-ollie/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Kntnt/kntnt-modal-mega-menu-ollie/releases/tag/v0.1.0

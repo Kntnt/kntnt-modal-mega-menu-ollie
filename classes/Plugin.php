@@ -3,7 +3,8 @@
  * Plugin singleton – bootstrap and asset wiring.
  *
  * Holds the absolute path to the main plugin file and registers the hooks that
- * load the stylesheet and script giving the mega menu its modal behaviour.
+ * load the stylesheet and script giving the mega menu its modal behaviour, and
+ * the filter that keeps the menu laid out on WordPress 7.2 and later.
  *
  * @package Kntnt\Modal_Mega_Menu_Ollie
  * @since   0.1.0
@@ -169,6 +170,11 @@ final class Plugin {
 		// otherwise – and there is no per-page signal for a template-part menu to
 		// gate on server-side anyway.
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_assets' ] );
+
+		// Keep the panel laid out on WordPress 7.2 and later, which no longer
+		// runs the suffixed watcher Ollie Menu Designer lays the panel out from.
+		// A temporary workaround; see `Layout_Watcher`.
+		add_filter( 'render_block_ollie/mega-menu', Layout_Watcher::rewrite( ... ) );
 
 	}
 

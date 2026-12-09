@@ -17,6 +17,12 @@ This plugin makes the open menu behave the way a modal does. While a menu is ope
 
 It does this for **every** Dropdown Menu on the site, with no configuration. There is nothing to switch on per menu or per template.
 
+## WordPress 7.2 and the menu's layout
+
+Ollie Menu Designer 0.3.4 and earlier gives the open panel its width and position from a second `watch` directive with a suffix, `data-wp-watch--layout`. WordPress 7.2 no longer runs a `watch` directive with a suffix, so on 7.2 the panel stays as narrow as its menu item, and a full-width menu opens as a narrow column that can run off the edge of the screen.
+
+The plugin rewrites that one attribute to `data-wp-watch---layout`, the unique-ID form WordPress 6.9 and later run, so Ollie's own layout code runs again. It changes nothing else, and it stops matching by itself once Ollie Menu Designer adopts the unique-ID form. It is a temporary workaround, and it will be removed when Ollie Menu Designer's markup runs on 7.2.
+
 ## Requirements
 
 - WordPress 6.5 or later.
@@ -88,6 +94,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the coding standards, the quality gat
 kntnt-modal-mega-menu-ollie.php   Plugin header, PHP guard, bootstrap
 autoloader.php                    Hand-written PSR-4 autoloader
 classes/Plugin.php                Singleton; enqueues the two assets
+classes/Layout_Watcher.php        Keeps the panel laid out on WP 7.2+
 classes/Updater.php               Self-update from GitHub releases
 css/modal.css                     The scroll lock. Adds no styling
 js/modal.js                       Caps a tall desktop menu; measures live
