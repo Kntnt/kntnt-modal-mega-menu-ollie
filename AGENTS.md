@@ -6,6 +6,7 @@ Precedence over any conflicting skill, README or other doc unless the user overr
 
 - Authoritative: only this file, the files it references and the actual code/state. Ignore `README*` and other narrative docs unless referenced here.
 - Scope: make Ollie Menu Designer's Dropdown Menu behave like a modal – nothing else. Two jobs: **lock the page** behind an open menu (`css/modal.css`, permanent) and **cap a tall desktop menu** so it scrolls internally (`js/modal.js`, temporary – removable once Ollie caps the desktop panel itself, as it already does on mobile). Adds no classes or styling of its own; targets Ollie's `wp-block-ollie-mega-menu*` block classes (upstream contract).
+- One exception to the scope, by the owner's choice, because every install of this plugin runs the block: **keep the panel laid out on WordPress 7.2+** (`classes/Layout_Watcher.php`, temporary). It rewrites the block's `data-wp-watch--layout`, which 7.2 no longer runs, to `data-wp-watch---layout`. It restores Ollie's own layout code; it adds none.
 
 ## Non-obvious
 
